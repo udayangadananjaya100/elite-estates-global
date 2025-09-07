@@ -1,241 +1,121 @@
-# Elite Estates Global - Luxury Real Estate Investment Platform
+# Elite Estates Global
 
-A sophisticated luxury real estate investment website built with Next.js, targeting high-net-worth individuals and institutional investors seeking exclusive property opportunities.
+🏛️ **Luxury Real Estate Investment Platform**
 
-## 🏗️ Project Overview
+A sophisticated Next.js application for elite real estate investment opportunities worldwide. Built for high-net-worth individuals seeking exclusive property investments in prime locations.
 
-Elite Estates Global is a premium real estate platform featuring:
-- **Exclusive Property Listings**: Curated luxury hotels, villas, and commercial properties
-- **Price on Application (POA)**: Maintaining exclusivity and discretion
-- **VIP Client Portal**: Personalized dashboards for registered users
-- **Market Insights**: Expert analysis and investment intelligence
-- **Advanced Search**: Sophisticated filtering and property discovery
-- **Responsive Design**: Optimized for all devices and screen sizes
+## ✨ Features
 
-## 🚀 Tech Stack
+### 🏗️ **Architecture & Technology**
+- **Next.js 15.5.2** with App Router and Turbopack
+- **TypeScript** for type-safe development
+- **Tailwind CSS v4** for modern, responsive design
+- **Prisma ORM** for database management
+- **NextAuth.js** for secure authentication
+- **Framer Motion** for smooth animations
 
-### Frontend
-- **Next.js 15+** with App Router and TypeScript
-- **Tailwind CSS 4** for styling with custom luxury design system
-- **Framer Motion** for smooth animations and interactions
-- **Zustand** for state management
-- **React Hook Form + Zod** for form validation
+### 🎯 **Core Functionality**
+- **Property Listings**: Hotels, Villas, and Commercial properties
+- **Advanced Filtering**: Type, location, price range, and amenities
+- **Investment Analytics**: ROI estimates and market insights
+- **User Authentication**: Secure login and user management
+- **Responsive Design**: Optimized for all devices
+- **SEO Optimized**: Built for search engine visibility
 
-### Backend
-- **Next.js API Routes** for serverless backend
-- **Prisma ORM** with PostgreSQL database
-- **NextAuth.js** for authentication and JWT management
-- **Nodemailer** for email notifications
+### 🎨 **Design System**
+- **Luxury Aesthetic**: Premium gold (#D4AF37) and neutral color palette
+- **Typography**: Playfair Display (headings) + Montserrat (body)
+- **Custom Components**: Shadcn/UI-inspired component library
+- **Accessibility**: WCAG compliant and screen reader friendly
 
-### UI/UX
-- **Shadcn/UI** component library
-- **Playfair Display** and **Montserrat** fonts
-- **Luxury color palette** with gold accents
-- **WCAG 2.1 AA** accessibility compliance
+## 🚀 Quick Start
 
-## 📋 Prerequisites
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+- PostgreSQL (production) or SQLite (development)
 
-- Node.js 18.0 or higher
-- PostgreSQL database
-- npm or yarn package manager
+### Installation
 
-## 🔧 Installation & Setup
-
-### 1. Clone and Install
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/yourusername/elite-estates-global.git
+
+# Navigate to project directory
 cd elite-estates-global
 
 # Install dependencies
 npm install
-```
 
-### 2. Environment Configuration
-Create a `.env` file in the root directory:
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your configuration
 
-```env
-# Database
-DATABASE_URL="postgresql://username:password@localhost:5432/elite_estates_global"
-
-# NextAuth
-NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="your-secret-key-here"
-
-# Email Configuration (Optional)
-SMTP_HOST="smtp.gmail.com"
-SMTP_PORT="587"
-SMTP_USER="your-email@gmail.com"
-SMTP_PASSWORD="your-app-password"
-SMTP_FROM="Elite Estates Global <noreply@eliteestatesglobal.com>"
-```
-
-### 3. Database Setup
-```bash
 # Generate Prisma client
 npx prisma generate
 
-# Push schema to database
+# Run database migrations
 npx prisma db push
 
-# Seed with sample data
-npx prisma db seed
-```
-
-### 4. Development Server
-```bash
 # Start development server
 npm run dev
-
-# Server will be available at http://localhost:3000
 ```
 
-## 🎯 Key Features
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-### Property Management
-- **20+ Sample Properties**: Hotels, villas, and commercial real estate
-- **Advanced Filtering**: By type, location, price range, amenities
-- **Property Details**: Image galleries, specifications, ROI estimates
-- **Virtual Tours**: 360° view and video walkthrough support
-
-### User Authentication
-- **Secure Registration**: Email verification and password hashing
-- **VIP Portal Access**: Exclusive member dashboard
-- **Session Management**: JWT-based authentication
-- **Admin Dashboard**: Property and user management
-
-### Market Intelligence
-- **Blog System**: Expert market analysis and investment insights
-- **Content Management**: Dynamic blog posts with rich content
-- **SEO Optimization**: Meta tags and structured data
-- **Newsletter Signup**: Email marketing integration
-
-### User Experience
-- **Mobile-First Design**: Responsive across all devices
-- **Performance Optimized**: Image optimization and lazy loading
-- **Accessibility**: WCAG 2.1 AA compliant
-- **Loading States**: Smooth UX with proper loading indicators
-
-## 📊 Default Users
-
-The seed script creates default users for testing:
-
-### Admin User
-- **Email**: admin@eliteestatesglobal.com
-- **Password**: admin123
-- **Access**: Full admin dashboard and property management
-
-### VIP Demo User
-- **Email**: vip@eliteestatesglobal.com
-- **Password**: vip123
-- **Access**: VIP client portal and personalized features
-
-## 🗂️ Project Structure
+## 📁 Project Structure
 
 ```
-elite-estates-global/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── api/               # API routes
-│   │   ├── auth/              # Authentication pages
-│   │   ├── blog/              # Blog system
-│   │   ├── properties/        # Property listings
-│   │   └── vip/               # VIP portal
-│   ├── components/            # React components
-│   │   ├── home/              # Homepage components
-│   │   ├── layout/            # Layout components
-│   │   ├── properties/        # Property components
-│   │   └── ui/                # UI components
-│   ├── lib/                   # Utility libraries
-│   └── hooks/                 # Custom React hooks
-├── prisma/                    # Database schema and seeds
-├── public/                    # Static assets
-└── tailwind.config.ts         # Tailwind configuration
+src/
+├── app/                    # Next.js App Router pages
+│   ├── api/               # API routes
+│   ├── auth/              # Authentication pages
+│   ├── properties/        # Property listing pages
+│   └── blog/              # Market insights blog
+├── components/
+│   ├── home/              # Homepage components
+│   ├── layout/            # Layout components
+│   ├── properties/        # Property-related components
+│   └── ui/                # Reusable UI components
+├── lib/                   # Utility functions
+└── types/                 # TypeScript type definitions
 ```
 
-## 🎨 Design System
+## 🔧 Configuration
 
-### Color Palette
-- **Primary Gold**: #D4AF37 (luxury accent color)
-- **Neutral Grays**: #F5F5F5 to #171717 (backgrounds and text)
-- **Status Colors**: Success, warning, and error states
+### Environment Variables
 
-### Typography
-- **Headlines**: Playfair Display (serif, elegant)
-- **Body Text**: Montserrat (sans-serif, readable)
-- **Responsive**: Fluid typography scaling
+```env
+# Database
+DATABASE_URL="your-database-connection-string"
 
-### Components
-- **Buttons**: Multiple variants (luxury, outline, ghost)
-- **Cards**: Shadow effects and hover animations
-- **Forms**: Consistent styling with validation states
-- **Navigation**: Responsive header with dropdowns
+# Authentication
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your-secret-key"
 
-## 🚀 Deployment
-
-### Vercel Deployment (Recommended)
-```bash
-# Build the project
-npm run build
-
-# Deploy to Vercel
-npx vercel --prod
+# Optional: Email configuration
+SMTP_HOST="your-smtp-host"
+SMTP_PORT="587"
+SMTP_USER="your-email"
+SMTP_PASS="your-password"
 ```
 
-### Environment Variables for Production
-Add the following to your Vercel dashboard:
-- `DATABASE_URL`
-- `NEXTAUTH_URL`
-- `NEXTAUTH_SECRET`
-- SMTP configuration (if using email features)
+## 🏠 Property Types
 
-### Database Migration
-For production deployment:
-```bash
-# Run migrations
-npx prisma migrate deploy
+- **🏨 Hotels**: Luxury hospitality investments
+- **🏡 Villas**: Premium residential properties
+- **🏢 Commercial**: High-yield commercial real estate
 
-# Seed production data
-npx prisma db seed
-```
+## 💎 Investment Features
 
-## 📱 API Endpoints
+- **ROI Calculator**: Automated return on investment estimates
+- **Market Analysis**: Comprehensive market insights and trends
+- **Portfolio Management**: Track and manage investment properties
+- **Expert Consultation**: Connect with real estate professionals
 
-### Properties
-- `GET /api/properties` - List properties with filtering
-- `GET /api/properties/[id]` - Get single property
-- `POST /api/inquiries` - Submit property inquiry
+## 🛠️ Development
 
-### Authentication
-- `POST /api/auth/signin` - User login
-- `POST /api/auth/signup` - User registration
-- `GET /api/auth/session` - Current session
-
-### Blog
-- `GET /api/blog` - List blog posts
-- `GET /api/blog/[slug]` - Get single blog post
-
-## 🧪 Testing
-
-### Run Tests
-```bash
-# Run unit tests
-npm test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Generate coverage report
-npm run test:coverage
-```
-
-### Test Coverage
-- Component rendering tests
-- API endpoint testing
-- Form validation testing
-- Authentication flow testing
-
-## 🔧 Available Scripts
+### Available Scripts
 
 ```bash
 npm run dev          # Start development server
@@ -245,38 +125,47 @@ npm run lint         # Run ESLint
 npm run db:generate  # Generate Prisma client
 npm run db:push      # Push schema to database
 npm run db:migrate   # Run database migrations
-npm run db:seed      # Seed database with sample data
 npm run db:studio    # Open Prisma Studio
+```
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy to Vercel
+vercel
 ```
 
 ## 🤝 Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+3. Make your changes
+4. Run tests and ensure code quality
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
 
 ## 📄 License
 
-This project is private and proprietary. All rights reserved.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Support
+## 👨‍💻 Author
 
-For technical support or questions:
-- Create an issue in the repository
-- Contact the development team
-- Review the documentation
+**Udayanga Damunugama**
+- GitHub: [@yourusername](https://github.com/yourusername)
 
-## 🔄 Updates
+## 🙏 Acknowledgments
 
-### Version 1.0.0
-- Initial release with core functionality
-- Property listings and search
-- User authentication and VIP portal
-- Blog system and market insights
-- Mobile-responsive design
+- **Next.js Team** for the excellent framework
+- **Vercel** for hosting and deployment platform
+- **Shadcn/ui** for component inspiration
+- **Tailwind CSS** for the utility-first CSS framework
 
 ---
 
-**Elite Estates Global** - *Exclusive Investments for Discerning Visionaries*
+**Built with ❤️ for the luxury real estate market**
