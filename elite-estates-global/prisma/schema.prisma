@@ -1,0 +1,188 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  password         String
+  firstName        String?
+  lastName         String?
+  phone            String?
+  isVerified       Boolean   @default(false)
+  isAdmin          Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  
+  // Relations
+  inquiries        Inquiry[]
+  savedProperties  SavedProperty[]
+  alerts           Alert[]
+  
+  @@map("users")
+}
+
+model Property {
+  id               String            @id @default(cuid())
+  title            String
+  description      String
+  type             PropertyType
+  status           PropertyStatus    @default(AVAILABLE)
+  location         Json              // {country, city, state, address, coordinates}
+  price            Decimal?          // Price on Application (POA)
+  priceRange       PriceRange
+  size             Int?              // Square feet
+  bedrooms         Int?
+  bathrooms        Int?
+  specs            Json              // Additional specifications
+  amenities        Json              // Array of amenities as JSON
+  roiEstimate      Decimal?          // ROI percentage
+  images           Json              // Array of image URLs as JSON
+  videoUrl         String?
+  virtualTourUrl   String?
+  featured         Boolean           @default(false)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  
+  // Relations
+  inquiries        Inquiry[]
+  savedByUsers     SavedProperty[]
+  
+  @@map("properties")
+}
+
+model Inquiry {
+  id               String    @id @default(cuid())
+  userId           String
+  propertyId       String
+  name             String
+  email            String
+  phone            String?
+  message          String
+  investmentRange  String?
+  timeline         String?
+  status           InquiryStatus @default(PENDING)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  
+  // Relations
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property         Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  
+  @@map("inquiries")
+}
+
+model SavedProperty {
+  id               String    @id @default(cuid())
+  userId           String
+  propertyId       String
+  createdAt        DateTime  @default(now())
+  
+  // Relations
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property         Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, propertyId])
+  @@map("saved_properties")
+}
+
+model Alert {
+  id               String    @id @default(cuid())
+  userId           String
+  name             String
+  filters          Json      // Search filters for alerts
+  isActive         Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  
+  // Relations
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("alerts")
+}
+
+model BlogPost {
+  id               String    @id @default(cuid())
+  title            String
+  slug             String    @unique
+  excerpt          String
+  content          String
+  image            String?   // Changed from featuredImage
+  author           String
+  category         String    // Added category field
+  readTime         String    // Changed to String to include "min read"
+  featured         Boolean   @default(false) // Added featured field
+  published        Boolean   @default(false)
+  publishedAt      DateTime?
+  tags             Json
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  
+  @@map("blog_posts")
+}
+
+model ContactMessage {
+  id               String    @id @default(cuid())
+  name             String
+  email            String
+  phone            String?
+  subject          String
+  message          String
+  type             MessageType @default(GENERAL)
+  status           MessageStatus @default(UNREAD)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  
+  @@map("contact_messages")
+}
+
+// Enums
+enum PropertyType {
+  HOTEL
+  VILLA
+  COMMERCIAL
+}
+
+enum PropertyStatus {
+  AVAILABLE
+  SOLD
+  UNDER_OFFER
+  COMING_SOON
+}
+
+enum PriceRange {
+  UNDER_1M      // Under $1M
+  RANGE_1M_5M   // $1M - $5M
+  RANGE_5M_10M  // $5M - $10M
+  RANGE_10M_25M // $10M - $25M
+  OVER_25M      // Over $25M
+}
+
+enum InquiryStatus {
+  PENDING
+  CONTACTED
+  QUALIFIED
+  CLOSED
+}
+
+enum MessageType {
+  GENERAL
+  PROPERTY_INQUIRY
+  INVESTMENT_CONSULTATION
+  PARTNERSHIP
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  REPLIED
+  ARCHIVED
+}

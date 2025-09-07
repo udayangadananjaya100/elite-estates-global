@@ -1,0 +1,92 @@
+Prompt for Coder IDE AI Software:
+Act as an expert full-stack developer with 10+ years of experience in building luxury e-commerce and real estate websites for high-net-worth individuals (HNWIs). I need you to generate a complete, production-ready codebase for a luxury real estate investment website called "Elite Estates Global" (domain: eliteestatesglobal.com). The site targets millionaires and HNWIs interested in exclusive, high-value properties like hotels, villas, and commercial real estate. It should emphasize exclusivity, sophistication, trust, and discretion—no flashy elements, just minimalist opulence.
+Core Requirements and Business Logic:
+
+Target Audience and Tone: Design for affluent users (e.g., investors, executives). Use language that's professional, discreet, and aspirational (e.g., "Exclusive Investments for Discerning Visionaries"). Avoid salesy hype; focus on ROI, privacy, and personalized service. All prices are "Price on Application" (POA) to maintain exclusivity—never show exact prices publicly.
+Key Features:
+
+Property listings: Curated database of hotels, villas, and commercial properties with filters (Type: Hotels/Villas/Commercial; Location: Global dropdowns like Monaco, Dubai, New York; Price Range: $1M+, $5M+, $10M+; Size: sq ft/acres; ROI Potential: e.g., 5-10%; Amenities: e.g., Private Jet Access, Sustainability Features).
+Search and Filters: Advanced search with real-time filtering, sorting (e.g., by newest, highest ROI), and geolocation hints.
+Property Details: For each listing—full image gallery (up to 20 high-res images), 360° virtual tours (embed placeholders for Matterport or similar), video walkthroughs (YouTube/Vimeo embeds), detailed specs (bedrooms, sq ft, projected yields, legal notes), and a secure inquiry form.
+VIP Client Portal: Password-protected area for registered users (email/password auth with JWT). Features: Personalized dashboard with saved properties, alerts for new listings, investment calculators (e.g., ROI simulator using simple JS formulas), and downloadables (e.g., PDF brochures).
+Blog/Insights: Section for market reports (e.g., "Top Emerging Markets for Commercial Real Estate") to position as an expert. 5-10 sample articles with SEO-optimized slugs.
+Contact and Inquiries: Global contact form with scheduler (integrate Calendly embed), office map (Google Maps), and emphasis on confidentiality (GDPR-compliant).
+Additional: Newsletter signup (Mailchimp integration placeholder), social sharing (LinkedIn/Instagram only), and analytics tracking (Google Analytics embed).
+Exclusivity: "Limited Availability" badges, waitlist for sold-out properties, and personalized CTAs like "Schedule Private Viewing."
+
+
+User Flows:
+
+Homepage: Hero → Featured Properties → Why Us → Insights → Footer.
+Browse Properties: Search → Filtered Grid → Detail Page → Inquiry.
+Auth: Signup/Login for VIP (email verification), forgot password.
+Admin: Simple backend dashboard (protected route) for adding/editing properties (only for you as admin—use a hardcoded admin user).
+
+
+Data Management: Seed the database with 20 sample properties (10 hotels, 5 villas, 5 commercial). Each property has fields: id, title, type, location, description (500+ words), images (array of URLs), specs (JSON object), roiEstimate (number), amenities (array), status (available/sold), createdAt.
+Security and Compliance: HTTPS enforced, input validation/sanitization, rate limiting on APIs, GDPR cookie consent banner. No public prices; inquiries require user data. Use bcrypt for passwords, helmet for security headers.
+Performance and SEO: Lazy-load images, optimize for <3s load times, meta tags/OG images for social sharing, sitemap.xml, robots.txt. Mobile-first responsive design (test for iOS/Android). Accessibility: WCAG 2.1 AA compliant (alt texts, ARIA labels).
+Monetization/Integration: Forms submit to backend (store in DB, email notifications via Nodemailer). Future-proof for Stripe payments (placeholder for premium subscriptions).
+
+Tech Stack and Architecture:
+
+Frontend: Next.js 14+ (App Router) with React 18. Use TypeScript for all code. Styling: Tailwind CSS 3+ for utility classes—minimal custom CSS. State Management: Zustand for global state (e.g., search filters, user auth). UI Components: Reuse Shadcn/UI library for buttons, modals, forms (install via CLI in code gen). Images: Next.js Image component with optimization.
+Backend: Next.js API Routes for all endpoints (e.g., /api/properties, /api/auth). Database: PostgreSQL via Prisma ORM (schema.prisma with models for User, Property, Inquiry, BlogPost). Use environment variables for DB URL, JWT secret, etc. Auth: NextAuth.js (credentials provider) or custom JWT.
+Deployment: Vercel-ready (next.config.js with images/domains). Include a README.md with setup instructions: npm install, prisma migrate/deploy, env setup, vercel deploy.
+Other Tools/Libs:
+
+Forms: React Hook Form + Zod for validation.
+Animations: Framer Motion for subtle fades/slides (e.g., hero carousel).
+Icons: Lucide React.
+Email: Nodemailer for inquiry notifications (use Gmail SMTP placeholder).
+Maps: React Google Maps API (placeholder key).
+PDF Generation: For brochures—react-pdf library (generate on-the-fly for VIP).
+Testing: Include basic Jest tests for key components (e.g., search filter).
+
+
+File Structure: Standard Next.js:
+
+app/ (pages: /, /properties, /properties/[slug], /about, /contact, /blog, /blog/[slug], /vip/dashboard; api/ routes).
+components/ (Header, Footer, Hero, PropertyCard, SearchFilters, InquiryForm, etc.).
+lib/ (prisma, auth utils, utils.ts).
+public/ (favicon, images folder with sample property pics—generate placeholders).
+prisma/ (schema.prisma, seed.ts).
+styles/ (globals.css with Tailwind).
+No external dependencies beyond what's installable via npm (list in package.json: next, react, tailwindcss, prisma, @prisma/client, zustand, framer-motion, react-hook-form, zod, bcryptjs, jsonwebtoken, nodemailer, etc.).
+
+
+
+Design and UI/UX Specifications (Inspired by Sotheby's, Christie's, JamesEdition):
+
+Color Scheme: Neutral luxury—Primary: #000000 (black) for backgrounds, #FFFFFF (white) for text/space, #D4AF37 (gold) for accents/buttons. Secondary: #001F3F (navy) for links, subtle gradients (black to dark gray) in heroes. Earth tones (#F5F5DC beige, #228B22 soft green) for villa/hotel sections.
+Typography: Google Fonts—Headlines: Playfair Display (serif, 48-72pt, bold for heroes). Body: Montserrat (sans-serif, 16-24pt). Line-height: 1.6, letter-spacing: 0.5px for elegance.
+Layout and Responsiveness:
+
+Global: Full-width, max-width 1440px centered. Fixed top nav (semi-transparent on scroll, height 80px). Footer: Dark bar with links, social icons (LinkedIn/Instagram), copyright.
+Homepage:
+
+Hero: Full-screen (100vh) video/carousel (use Next.js Image/Swiper.js for rotation of 3-5 property images/videos). Overlay: Centered headline ("Exclusive Investments for Discerning Visionaries") in gold, subtext, search bar (inputs for type/location/price, gold submit button).
+Featured Properties: 3-column grid (mobile: 1-col) of PropertyCards—each: 400x300px image, title, key stats (e.g., "5-Star Hotel, Monaco – ROI: 8%"), "Inquire Privately" button. Hover: Reveal more (Framer Motion scale/fade).
+Why Choose Us: 3-column section (icons: globe for network, key for advisory, shield for privacy). Stats: "Over $500M Assets Managed."
+Insights: Carousel of 4 blog previews (image, title, excerpt, "Read More").
+
+
+Properties Page: Left sidebar (20% width, mobile: top accordion) for filters. Main: Masonry grid (CSS Grid, 3-col desktop) of cards. Infinite scroll or pagination.
+Property Detail: Hero image slider, tabs for Gallery/Specs/Tour/ROI Calc, inquiry form at bottom.
+VIP Portal: Sidebar nav (Properties, Alerts, Calculator), main dashboard with user-specific content.
+Animations: Subtle—fade-in on scroll (Intersection Observer), smooth transitions (0.3s ease).
+Visuals: Use placeholder images (e.g., Unsplash luxury real estate URLs). Ensure 4K-ready, compressed. No stock vibes—describe as professional photography.
+
+
+Navigation: Slim top bar: Logo left ("Elite Estates Global"), menu (Home, Properties dropdown[Hotels/Villas/Commercial], Investments, About, Blog, Contact, VIP Login). Right: Search icon, "Request Consultation" gold button. Mobile: Hamburger menu.
+Best Practices:
+
+Code Quality: ESLint/Prettier formatted, TypeScript strict mode. Comments for complex logic (e.g., ROI calc: simple formula like (annualYield / price) * 100).
+Error Handling: 404 pages, loading spinners, toast notifications (react-hot-toast).
+SEO: Dynamic meta (next/head), structured data (JSON-LD for properties).
+International: English default, RTL support placeholder, multi-currency hints (USD/EUR).
+Budget/Scale: Optimize for 10k+ users/month. Include scalability notes (e.g., Prisma for easy DB scaling).
+
+
+
+Generate the FULL codebase: All files with complete code, no placeholders beyond env vars/samples. Include a seed script to populate DB with realistic data (e.g., Monaco villa: "Opulent 5-bed seaside estate with infinity pool, ROI 7.2%"). Output as a zipped project or file-by-file in the IDE. After generation, provide setup commands: npx prisma generate && npx prisma db push && npx prisma db seed. Ensure it's deployable to Vercel with one click. If any assumptions needed, default to luxury/best practices.
